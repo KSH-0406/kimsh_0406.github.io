@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h2>게시글 목록</h2>
+    {% for post in posts %}
+        <article>
+            <h3><a href="{{ url_for('post', post_id=post.id) }}">{{ post.title }}</a></h3>
+            <p>{{ post.date_posted.strftime('%Y-%m-%d') }}</p>
+            <p>{{ post.content[:200] }}...</p>
+        </article>
+    {% endfor %}
+{% endblock %}
